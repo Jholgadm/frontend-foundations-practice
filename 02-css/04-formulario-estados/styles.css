@@ -1,1 +1,168 @@
 /* Escribe aquí tus estilos. */
+/* ===== Base ===== */
+:root {
+  --bg: #f3f4f8;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #4b5563;
+  --border: #7b8497;
+  --brand: #3b4cca;
+  --brand-hover: #2b3899;
+  --brand-active: #222d78;
+  --focus: #ffb703;
+  --error: #b3261e;
+  --disabled-bg: #e6e8ee;
+  --disabled-text: #3f4654;
+  --radius: 0.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  padding: 1.5rem 1rem;
+}
+
+/* ===== Formulario ===== */
+.account-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 28rem);
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.account-form h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+/* Texto de ayuda */
+.field small {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ===== Controles ===== */
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field select {
+  cursor: pointer;
+}
+
+/* Hover: solo controles habilitados */
+.field input:hover:enabled,
+.field select:hover:enabled {
+  border-color: var(--brand);
+}
+
+/* Foco por teclado: anillo grueso con separación */
+.field input:focus-visible,
+.field select:focus-visible,
+.account-form button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Disabled: legible (buen contraste) y distinto por borde discontinuo + texto */
+.field input:disabled,
+.field select:disabled {
+  color: var(--disabled-text);
+  -webkit-text-fill-color: var(--disabled-text); /* Safari */
+  background-color: var(--disabled-bg);
+  border-style: dashed;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.field:has(:disabled) label::after {
+  content: ' (no editable)';
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ===== Inválido =====
+   :user-invalid solo se activa después de que la persona interactúa,
+   así el primer render no aparece en rojo.
+   El error no depende solo del color: borde más grueso + icono + texto. */
+.field input:user-invalid,
+.field select:user-invalid {
+  border-color: var(--error);
+  border-width: 3px;
+  padding: calc(0.5rem - 1px) calc(0.75rem - 1px);
+}
+
+.field:has(:user-invalid) label {
+  color: var(--error);
+}
+
+.field:has(:user-invalid)::after {
+  content: '⚠ Revisa este campo';
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ===== Botón ===== */
+.account-form button {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--brand);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.account-form button:hover {
+  background: var(--brand-hover);
+}
+
+.account-form button:active {
+  background: var(--brand-active);
+}
+
+.account-form button:disabled {
+  color: var(--disabled-text);
+  background: var(--disabled-bg);
+  border: 2px dashed var(--border);
+  cursor: not-allowed;
+}
