@@ -1,1 +1,145 @@
 /* Escribe aquí tus estilos. */
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #0ea5e9;
+  --color-on-accent: #0f172a;
+  --radius: 0.5rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-l);
+  padding: var(--space-m) clamp(1rem, 4vw, 3rem);
+  background-color: var(--color-surface);
+}
+
+.brand {
+  order: 1;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  transition: background-color 0.2s ease;
+}
+
+.cta {
+  order: 2;
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  transition: background-color 0.2s ease;
+}
+
+.site-header > nav {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s) var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.nav-list a:hover,
+.brand:hover {
+  color: var(--color-text);
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.cta:hover {
+  background-color: var(--color-accent-strong);
+}
+
+.nav-list a:active,
+.cta:active {
+  transform: translateY(1px);
+}
+
+.brand:focus-visible,
+.nav-list a:focus-visible,
+.cta:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.cta:focus-visible {
+  outline-color: var(--color-text);
+}
+
+@media (min-width: 48em) {
+  .brand,
+  .cta,
+  .site-header > nav {
+    order: 0;
+  }
+
+  .site-header > nav {
+    flex: 1 1 auto;
+  }
+
+  .nav-list {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .cta,
+  .nav-list a {
+    transition: none;
+  }
+
+  .nav-list a:active,
+  .cta:active {
+    transform: none;
+  }
+}
